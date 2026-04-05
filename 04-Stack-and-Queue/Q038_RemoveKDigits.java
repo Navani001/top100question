@@ -1,5 +1,5 @@
 package stack_and_queue;
-
+import java.util.*;
 /**
  * Problem Statement:
  * Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after removing k digits from num.
@@ -33,4 +33,23 @@ package stack_and_queue;
  */
 public class Q038_RemoveKDigits {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        String num="1432219";
+        int k=3;
+        Stack<Character> stack=new Stack<>();
+        for(int i=0;i<num.length();i++){
+            while(!stack.isEmpty() && k>0 && (stack.peek()-'0')>num.charAt(i)-'0'){
+                stack.pop();
+                k--;
+            }
+            if(k==0){
+
+                System.out.print(stack.toString());
+                System.out.print(num.substring(i));
+                break;
+            }
+            stack.push(num.charAt(i));
+        }
+        // System.out.print(stack.toString());
+    }
 }
