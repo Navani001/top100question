@@ -1,5 +1,7 @@
 package stack_and_queue;
 
+import java.util.*;
+
 /**
  * Problem Statement:
  * Given an encoded string, return its decoded string. The encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times.
@@ -33,4 +35,40 @@ package stack_and_queue;
  */
 public class Q039_DecodeString {
     // Problem description only. Practice implementing your solution here.
+    public static void main(){
+        String s = "3[a]2[bc]";
+        Stack<Integer> stacknum=new Stack<>();
+        Stack<StringBuilder> stackcharacter=new Stack<>();
+        StringBuilder current=new StringBuilder();
+        int k=0;
+        for
+        (
+        int i=0;
+        i<s.length();
+        i++
+        )
+        {
+            char temp=s.charAt(i);
+            if(temp>='0' && temp<='9'){
+                k=k*10+(temp-'0');
+            }else if(temp=='['){
+                stacknum.push(k);
+                stackcharacter.push(current);
+                k=0;
+                current=new StringBuilder();
+            }else if(temp==']'){
+                int count=stacknum.pop();
+                StringBuilder tempString=stackcharacter.pop();
+                while(count-->0){
+                    tempString.append(current);
+                }
+               current=tempString;
+
+            }else{
+                current.append(temp);
+            }
+
+        }
+        System.out.println(current);
+    }
 }
