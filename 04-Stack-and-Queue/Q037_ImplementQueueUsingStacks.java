@@ -28,5 +28,24 @@ package stack_and_queue;
  * - How do you similarly implement a Stack using Queues?
  */
 public class Q037_ImplementQueueUsingStacks {
-    // Problem description only. Practice implementing your solution here.
+    static class MyQueue {
+        public MyQueue() {
+        }
+
+        public void push(int x) {
+            throw new UnsupportedOperationException("Not implemented");
+        }
+
+        public int pop() {
+            throw new UnsupportedOperationException("Not implemented");
+        }
+
+        public int peek() {
+            throw new UnsupportedOperationException("Not implemented");
+        }
+
+        public boolean empty() {
+            throw new UnsupportedOperationException("Not implemented");
+        }
+    }
 }

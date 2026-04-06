@@ -30,6 +30,50 @@ package stack_and_queue;
  * - How would your implementation change if you needed it to be thread-safe (BlockingQueue)?
  * - Design a circular queue (Ring Buffer).
  */
+class Node{
+    int data;
+    Node next;
+    Node(int data){
+        this.data=data;
+    }
+}
 public class Q102_ImplementQueueFromScratch {
-    // Problem description only. Practice implementing your solution here.
+
+        Node head=null;
+        Node tail=null;
+        public void enqueue(int x) {
+        Node temp=Node(x);
+          if(head==null){
+            head=temp;
+            tail=temp;
+          }else{
+            tail.next=temp;
+            tail=temp;
+          }
+
+        }
+
+        public int dequeue() {
+            if(head==null){
+                System.out.print("empty");
+                return -1;
+            }
+            int tem=head.data;
+            head=head.next;
+            return tem;
+        }
+
+        public int peek() {
+             if(head==null){
+                System.out.print("empty");
+                return -1;
+            }
+            return head.data;
+        }
+
+        public boolean empty() {
+            if(head==null) return true;
+           return false;
+        }
+  
 }

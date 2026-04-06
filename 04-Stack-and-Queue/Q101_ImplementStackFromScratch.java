@@ -30,6 +30,45 @@ package stack_and_queue;
  * - Can you make your stack dynamically resize if it reaches its maximum capacity?
  * - How would you implement this using a Linked List instead?
  */
+class Node{
+    int data;
+    Node next;
+    Node(int data){
+        this.data=data;
+    }
+}
 public class Q101_ImplementStackFromScratch {
-    // Problem description only. Practice implementing your solution here.
+
+    Node head=null;
+    
+     public void push(int x) {
+        Node temp = new Node(x);
+        temp.next = head;   // FIX: link new node to old head
+        head = temp;        // move head to new node
+    }
+
+        public int pop() {
+            if(head==null){
+                System.out.print("empty");
+                return -1;
+            }
+            int temp=head.data;
+            head=head.next;
+            return temp;
+        }
+
+        public int top() {
+            if(head==null){
+                System.out.print("empty");
+                return -1;
+            }
+            
+            return head.data;
+        }
+
+        public boolean empty() {
+           if(head==null) return true;
+           return false;
+        }
+  
 }
