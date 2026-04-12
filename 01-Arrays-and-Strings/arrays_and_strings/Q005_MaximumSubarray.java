@@ -34,4 +34,19 @@ package arrays_and_strings;
  */
 public class Q005_MaximumSubarray {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[] arr={5,4,-1,7,8};
+        int left=0;
+        int sum=0;
+        int max=0;
+        for(int i=0;i<arr.length;i++){
+            sum+=arr[i];
+            max=Math.max(max,sum);
+            while(sum<0){
+                sum-=arr[left];
+                left++;
+            }
+        }
+        System.out.println(max);
+    }
 }

@@ -32,6 +32,25 @@ You must implement an algorithm that runs in O(n) time and uses constant extra s
  * Follow-up Questions:
  * - What is the cycle sort pattern and how is it used here?
  */
-public class Q010_FirstMissingPositive {
+public class Main {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[] arr={3,4,-1,1};
+        int minInd=0;
+        for(int i=1;i<arr.length;i++){
+            if(arr[minInd]>arr[i]){
+                minInd=i;
+            }
+
+        }
+        for(int i=1;i<arr.length;i++){
+            if(arr[(minInd+i-1)%arr.length]+1!=arr[(minInd+i)%arr.length]){
+                // if()
+                System.out.print(arr[(minInd+i-1)%arr.length]+1);
+                
+                return;
+            }
+        }
+        System.out.println(arr[(minInd+arr.length-1)%arr.length]+1);
+    }
 }

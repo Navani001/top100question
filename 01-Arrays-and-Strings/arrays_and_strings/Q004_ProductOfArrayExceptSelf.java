@@ -1,5 +1,7 @@
 package arrays_and_strings;
 
+import java.util.Arrays;
+
 /**
  * Problem Statement:
  * Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].
@@ -34,4 +36,26 @@ You must write an algorithm that runs in O(n) time and without using the divisio
  */
 public class Q004_ProductOfArrayExceptSelf {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        
+        int[] arr={1,2,3,4};
+        int[] leftPro=new int[arr.length];
+        int[] rightPro=new int[arr.length];
+        int pro=1;
+        for(int i=0;i<arr.length;i++){
+            leftPro[i]=pro;
+            pro=pro*arr[i];
+        }
+        pro=1;
+        for(int i=arr.length-1;i>=0;i--){
+            rightPro[i]=pro;
+            pro=pro*arr[i];
+        }
+        int[] productArr=new int[arr.length];
+        for(int i=0;i<arr.length;i++){
+            productArr[i]=leftPro[i]*rightPro[i];
+        }
+        System.out.print(Arrays.toString(productArr));
+    }
+
 }

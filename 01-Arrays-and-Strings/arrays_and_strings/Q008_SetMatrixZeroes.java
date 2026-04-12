@@ -1,5 +1,7 @@
 package arrays_and_strings;
 
+import java.util.Arrays;
+
 /**
  * Problem Statement:
  * Given an m x n integer matrix matrix, if an element is 0, set its entire row and column to 0's.
@@ -34,4 +36,29 @@ You must do it in place.
  */
 public class Q008_SetMatrixZeroes {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[][] arr={{1,1,1},{1,0,1},{1,1,1}};
+        for(int i=0;i<arr.length;i++){
+            for(int j=0;j<arr[0].length;j++){
+                if(arr[i][j]==0){
+                   for(int tx=0;tx<arr.length;tx++){
+                    arr[tx][j]=2;
+                   } 
+                   for(int ty=0;ty<arr.length;ty++){
+                    arr[i][ty]=2;
+                   } 
+                }
+            }
+        }
+        for(int i=0;i<arr.length;i++){
+            for(int j=0;j<arr[0].length;j++){
+                if(arr[i][j]==2){
+                    arr[i][j]=0;
+                }
+            }
+        }
+        for(int i=0;i<arr.length;i++){
+            System.out.println(Arrays.toString(arr[i]));
+        }
+    }
 }

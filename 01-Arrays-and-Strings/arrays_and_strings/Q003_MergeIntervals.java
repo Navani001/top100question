@@ -1,5 +1,6 @@
 package arrays_and_strings;
 
+import java.util.*;
 /**
  * Problem Statement:
  * Given an array of intervals where intervals[i] = [start_i, end_i], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
@@ -33,4 +34,26 @@ package arrays_and_strings;
  */
 public class Q003_MergeIntervals {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[][] arr={{1,4},{4,5}};
+        Arrays.sort(arr,(a,b)->a[1]-b[1]);
+        int start=-1;
+        int curr=-1;
+        for(int i=0;i<arr.length;i++){
+            if(start==-1){
+                start=i;
+                curr=i;
+            }else{
+                if(arr[curr][1]>=arr[i][0]){
+                    curr=i;
+                }else{
+                    System.out.println(arr[start][0]+"-> "+arr[curr][1]);
+                    curr=i;
+                    start=i;
+                }
+            }
+        }
+        if(start!=-1)
+        System.out.println(arr[start][0]+"-> "+arr[curr][1]);
+    }
 }
