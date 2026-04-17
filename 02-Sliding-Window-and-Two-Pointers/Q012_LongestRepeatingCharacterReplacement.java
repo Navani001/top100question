@@ -34,4 +34,7 @@ Return the length of the longest substring containing the same letter you can ge
  */
 public class Q012_LongestRepeatingCharacterReplacement {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        
+    }
 }

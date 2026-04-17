@@ -34,4 +34,7 @@ In other words, return true if one of s1's permutations is the substring of s2.
  */
 public class Q020_PermutationInString {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        
+    }
 }

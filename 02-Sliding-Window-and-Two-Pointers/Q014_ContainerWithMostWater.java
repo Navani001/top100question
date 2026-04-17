@@ -34,4 +34,19 @@ Find two lines that together with the x-axis form a container, such that the con
  */
 public class Q014_ContainerWithMostWater {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[] arr={1,8,6,2,5,4,8,3,7};
+        int left=0;
+        int right=arr.length-1;
+        int max=0;
+        while(left<right){
+            max=Math.max(max,(right-left+1)*Math.min(arr[left],arr[right]));
+            if(arr[left]>arr[right]){
+                right--;
+            }else{
+                left++;
+            }
+        }
+        System.out.println(max);
+    }
 }

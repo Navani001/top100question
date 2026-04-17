@@ -33,4 +33,21 @@ package sliding_window_two_pointers;
  */
 public class Q019_MinimumSizeSubarraySum {
     // Problem description only. Practice implementing your solution here.
+    public static void main(String[] args){
+        int[] arr={2,3,1,2,4,3};
+        int sum=0;
+        int left=0;
+        int len=Integer.MAX_VALUE;
+        int target=7;
+        for(int i=0;i<arr.length;i++){
+            sum=sum+arr[i];
+            while(sum>target){
+                len=Math.min(len,i-left+1);
+                sum-=arr[left];
+                left++;
+            }
+        }
+        System.out.print(len);
+
+    }
 }
